@@ -15,6 +15,8 @@ Upload a research-paper PDF. A teacher, "Guru", explains it **one paragraph at a
 
 While you listen to one paragraph, the next one is already being prepared, so there's no wait between them.
 
+For the low-level flow (which function runs where, and every request to Sarvam), see [docs/README.md](docs/README.md).
+
 ## Powered by Sarvam AI
 
 | Job | Sarvam model |
@@ -77,7 +79,7 @@ Every Sarvam-backed endpoint was measured on real calls: 5 classic AI papers (Tr
 - **Prompt caching makes the LLM cheap.** About 89% of input tokens were billed at the cached rate.
 - **Sarvam's real-time STT rejects audio over 30 s,** so a long spoken doubt fails. The fix is to cap the recording length or use the batch API.
 
-Method, pricing sources, per-paper numbers and recommendations are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md). To re-run: `.venv/bin/python benchmarks/run_benchmark.py`.
+Method, pricing sources, per-paper numbers and recommendations are in [benchmarks/README.md](benchmarks/README.md). To re-run: `.venv/bin/python benchmarks/run_benchmark.py`.
 
 ## Files
 
@@ -90,8 +92,8 @@ Guru/
 │   │   └── draw.py        text measuring and the older coordinate commands
 │   └── static/            the UI (index.html, app.js, style.css)
 ├── tests/                 regression tests (python -m unittest)
-├── benchmarks/            API usage/latency/cost benchmark (run_benchmark.py, RESULTS.md)
-├── docs/                  README images (HLD + benchmark charts)
+├── benchmarks/            API usage/latency/cost benchmark (run_benchmark.py, README.md)
+├── docs/                  design docs (high-level and low-level flow) + benchmark charts
 ├── run.sh                 one-time setup + run
 ├── requirements.txt
 └── .env.example

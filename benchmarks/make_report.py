@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn benchmarks/results/*.csv into the markdown tables used in RESULTS.md / README.md.
+"""Turn benchmarks/results/*.csv into the markdown tables used in benchmarks/README.md.
 
   python3 benchmarks/make_report.py        # prints markdown tables to stdout
 Only reads measured data; no estimation.

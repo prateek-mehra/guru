@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1230" width="960" height="1230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B6F80"/>
+    </marker>
+    <style>
+      .t  { font-size: 15px; font-weight: 700; }
+      .tm { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700; }
+      .d  { font-size: 13px; }
+      .col { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #1C2541; }
+      .colsub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #6B6F80; }
+      .lane { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #8A6A2E; }
+      .note { font-size: 13px; fill: #4A4F63; font-style: italic; }
+      .lbl { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #4A4F63; }
+      .band { fill: #F6EEDD; }
+      .br rect.b { fill: #1C2541; stroke: #1C2541; }
+      .br text { fill: #FDF8EF; }
+      .sv rect.b { fill: #FFFFFF; stroke: #1C2541; stroke-width: 1.5; }
+      .sv text { fill: #1C2541; }
+      .ai rect.b { fill: #FBEBCD; stroke: #B7873C; }
+      .ai text { fill: #1C2541; }
+      .ln { stroke: #6B6F80; stroke-width: 2; fill: none; }
+      .rp { stroke: #6B6F80; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <rect width="960" height="1230" rx="14" fill="#FDF8EF"/>
+
+  <!-- column bands -->
+  <rect class="band" x="12" y="20" width="316" height="1140" rx="10"/>
+  <rect class="band" x="412" y="20" width="256" height="1140" rx="10"/>
+  <rect class="band" x="722" y="20" width="226" height="1140" rx="10"/>
+
+  <text class="col" x="170" y="44" text-anchor="middle">YOUR BROWSER</text>
+  <text class="colsub" x="170" y="62" text-anchor="middle">guru/static/app.js</text>
+  <text class="col" x="540" y="44" text-anchor="middle">GURU SERVER</text>
+  <text class="colsub" x="540" y="62" text-anchor="middle">guru/server.py (FastAPI)</text>
+  <text class="col" x="835" y="44" text-anchor="middle">SARVAM AI</text>
+  <text class="colsub" x="835" y="62" text-anchor="middle">api.sarvam.ai</text>
+
+  <!-- ===== 1 · Open a paper ===== -->
+  <text class="lane" x="28" y="96">1 · OPEN A PAPER</text>
+
+  <g class="br">
+    <rect class="b" x="20" y="106" width="300" height="136" rx="10"/>
+    <text class="tm" x="36" y="132">loadPdf()</text>
+    <text class="d" x="36" y="156">pdf.js reads every page in the browser.</text>
+    <text class="d" x="36" y="174">extractParas() groups text lines into</text>
+    <text class="d" x="36" y="192">paragraphs, 1 or 2 columns per page.</text>
+    <text class="d" x="36" y="210">tidyParas() joins hyphenated words,</text>
+    <text class="d" x="36" y="228">skips headings, stops at References.</text>
+  </g>
+  <text class="note" x="430" y="166">No server call yet. The PDF file</text>
+  <text class="note" x="430" y="184">stays in your browser; only its text</text>
+  <text class="note" x="430" y="202">is sent, with each request below.</text>
+
+  <!-- ===== 2 · Explain a paragraph ===== -->
+  <text class="lane" x="28" y="280">2 · EXPLAIN A PARAGRAPH</text>
+
+  <g class="br">
+    <rect class="b" x="20" y="290" width="300" height="120" rx="10"/>
+    <text class="tm" x="36" y="316">runFrom(i) → explain(i)</text>
+    <text class="d" x="36" y="340">Sends the paper text, this paragraph</text>
+    <text class="d" x="36" y="358">and the one before it. The reply is</text>
+    <text class="d" x="36" y="376">cached, and paragraph i+1 is asked</text>
+    <text class="d" x="36" y="394">for in the background.</text>
+  </g>
+
+  <g class="sv">
+    <rect class="b" x="420" y="290" width="240" height="120" rx="10"/>
+    <text class="tm" x="436" y="316">call_llm()</text>
+    <text class="d" x="436" y="340">System prompt: Guru's style</text>
+    <text class="d" x="436" y="358">+ the paper (first 120K chars).</text>
+    <text class="d" x="436" y="376">Retries up to 3× on a 503 or</text>
+    <text class="d" x="436" y="394">a reply with no SAY lines.</text>
+  </g>
+
+  <g class="ai">
+    <rect class="b" x="730" y="290" width="210" height="120" rx="10"/>
+    <text class="tm" x="746" y="316">sarvam-105b</text>
+    <text class="d" x="746" y="340">Chat completions,</text>
+    <text class="d" x="746" y="358">reasoning off. Writes</text>
+    <text class="d" x="746" y="376">a script of SAY: and</text>
+    <text class="d" x="746" y="394">DRAW: lines.</text>
+  </g>
+
+  <g class="sv">
+    <rect class="b" x="420" y="434" width="240" height="120" rx="10"/>
+    <text class="tm" x="436" y="460">parse_lesson()</text>
+    <text class="d" x="436" y="484">Each SAY line becomes a step.</text>
+    <text class="d" x="436" y="502">whiteboard/layout.py puts each</text>
+    <text class="d" x="436" y="520">DRAW in a fixed zone and turns</text>
+    <text class="d" x="436" y="538">it into SVG. No coordinates.</text>
+  </g>
+
+  <!-- requests -->
+  <text class="lbl" x="370" y="326" text-anchor="middle">POST</text>
+  <text class="lbl" x="370" y="340" text-anchor="middle">/api/explain</text>
+  <path class="ln" d="M322 350 H416" marker-end="url(#a)"/>
+  <path class="ln" d="M662 350 H726" marker-end="url(#a)"/>
+  <!-- replies -->
+  <path class="rp" d="M835 412 V494 H664" marker-end="url(#a)"/>
+  <text class="lbl" x="752" y="486" text-anchor="middle">script</text>
+  <path class="rp" d="M418 494 H268 V588" marker-end="url(#a)"/>
+  <text class="lbl" x="343" y="486" text-anchor="middle">steps: [{say, svg}]</text>
+
+  <!-- ===== 3 · Play each sentence ===== -->
+  <text class="lane" x="28" y="582">3 · PLAY EACH SENTENCE</text>
+
+  <g class="br">
+    <rect class="b" x="20" y="592" width="300" height="154" rx="10"/>
+    <text class="tm" x="36" y="618">playSteps()</text>
+    <text class="d" x="36" y="642">For each step: shows the caption,</text>
+    <text class="d" x="36" y="660">draw() animates its SVG onto the</text>
+    <text class="d" x="36" y="678">board, speak() plays its voice.</text>
+    <text class="d" x="36" y="696">The next sentence's audio is fetched</text>
+    <text class="d" x="36" y="714">while this one plays. Speed buttons</text>
+    <text class="d" x="36" y="732">only change the audio playbackRate.</text>
+  </g>
+
+  <g class="sv">
+    <rect class="b" x="420" y="592" width="240" height="120" rx="10"/>
+    <text class="tm" x="436" y="618">tts()</text>
+    <text class="d" x="436" y="642">Speaker names like</text>
+    <text class="d" x="436" y="660">shubh_enhi_banking use</text>
+    <text class="d" x="436" y="678">bulbul:v4-flash; plain names</text>
+    <text class="d" x="436" y="696">like varun use bulbul:v3.</text>
+  </g>
+
+  <g class="ai">
+    <rect class="b" x="730" y="592" width="210" height="120" rx="10"/>
+    <text class="tm" x="746" y="618">bulbul</text>
+    <text class="d" x="746" y="642">Text to speech in a</text>
+    <text class="d" x="746" y="660">Hindi–English voice</text>
+    <text class="d" x="746" y="678">(hi-IN). Returns an</text>
+    <text class="d" x="746" y="696">MP3.</text>
+  </g>
+
+  <text class="lbl" x="370" y="626" text-anchor="middle">POST</text>
+  <text class="lbl" x="370" y="640" text-anchor="middle">/api/tts</text>
+  <path class="ln" d="M322 650 H416" marker-end="url(#a)"/>
+  <path class="ln" d="M662 640 H726" marker-end="url(#a)"/>
+  <path class="rp" d="M728 676 H664" marker-end="url(#a)"/>
+  <path class="rp" d="M418 690 H324" marker-end="url(#a)"/>
+  <text class="lbl" x="370" y="708" text-anchor="middle">base64 MP3</text>
+
+  <!-- ===== 4 · Ask a doubt ===== -->
+  <text class="lane" x="28" y="784">4 · ASK A DOUBT (PRESS M)</text>
+
+  <g class="br">
+    <rect class="b" x="20" y="794" width="300" height="100" rx="10"/>
+    <text class="tm" x="36" y="820">interrupt() → toggleMic()</text>
+    <text class="d" x="36" y="844">Stops the voice and saves the board.</text>
+    <text class="d" x="36" y="862">MediaRecorder records your question;</text>
+    <text class="d" x="36" y="880">press M again to send it.</text>
+  </g>
+
+  <g class="sv">
+    <rect class="b" x="420" y="794" width="240" height="100" rx="10"/>
+    <text class="tm" x="436" y="820">stt()</text>
+    <text class="d" x="436" y="844">Sends the type as audio/webm;</text>
+    <text class="d" x="436" y="862">on a 400, sends it again as</text>
+    <text class="d" x="436" y="880">application/octet-stream.</text>
+  </g>
+
+  <g class="ai">
+    <rect class="b" x="730" y="794" width="210" height="100" rx="10"/>
+    <text class="tm" x="746" y="820">saaras:v4</text>
+    <text class="d" x="746" y="844">Speech to text, codemix</text>
+    <text class="d" x="746" y="862">mode, so Hindi, English</text>
+    <text class="d" x="746" y="880">or a mix all work.</text>
+  </g>
+
+  <text class="lbl" x="370" y="828" text-anchor="middle">POST</text>
+  <text class="lbl" x="370" y="842" text-anchor="middle">/api/stt</text>
+  <path class="ln" d="M322 852 H416" marker-end="url(#a)"/>
+  <path class="ln" d="M662 830 H726" marker-end="url(#a)"/>
+  <path class="rp" d="M728 866 H664" marker-end="url(#a)"/>
+  <path class="rp" d="M418 876 H324" marker-end="url(#a)"/>
+  <text class="lbl" x="370" y="892" text-anchor="middle">transcript</text>
+
+  <g class="br">
+    <rect class="b" x="20" y="918" width="300" height="120" rx="10"/>
+    <text class="tm" x="36" y="944">ask(q)</text>
+    <text class="d" x="36" y="968">Sends the question, the paragraph</text>
+    <text class="d" x="36" y="986">and the last 6 questions and answers.</text>
+    <text class="d" x="36" y="1004">Plays the answer on a fresh board</text>
+    <text class="d" x="36" y="1022">with playSteps(), then waits.</text>
+  </g>
+
+  <g class="sv">
+    <rect class="b" x="420" y="918" width="240" height="120" rx="10"/>
+    <text class="tm" x="436" y="944">call_llm()</text>
+    <text class="d" x="436" y="968">Same as step 2, with the</text>
+    <text class="d" x="436" y="986">question and chat history.</text>
+    <text class="d" x="436" y="1004">The reply goes through</text>
+    <text class="d" x="436" y="1022">parse_lesson() too.</text>
+  </g>
+
+  <g class="ai">
+    <rect class="b" x="730" y="918" width="210" height="120" rx="10"/>
+    <text class="tm" x="746" y="944">sarvam-105b</text>
+    <text class="d" x="746" y="968">Answers in Kanpuriya</text>
+    <text class="d" x="746" y="986">Hindi, as SAY and</text>
+    <text class="d" x="746" y="1004">DRAW lines.</text>
+  </g>
+
+  <path class="ln" d="M170 896 V914" marker-end="url(#a)"/>
+  <text class="lbl" x="370" y="952" text-anchor="middle">POST</text>
+  <text class="lbl" x="370" y="966" text-anchor="middle">/api/ask</text>
+  <path class="ln" d="M322 976 H416" marker-end="url(#a)"/>
+  <path class="ln" d="M662 960 H726" marker-end="url(#a)"/>
+  <path class="rp" d="M728 996 H664" marker-end="url(#a)"/>
+  <path class="rp" d="M418 1004 H324" marker-end="url(#a)"/>
+  <text class="lbl" x="370" y="1022" text-anchor="middle">steps</text>
+
+  <!-- ===== 5 · Resume ===== -->
+  <text class="lane" x="28" y="1076">5 · RESUME</text>
+
+  <g class="br">
+    <rect class="b" x="20" y="1086" width="300" height="64" rx="10"/>
+    <text class="tm" x="36" y="1112">goAhead()</text>
+    <text class="d" x="36" y="1136">“aage badho” or ▶ restores the board.</text>
+  </g>
+  <text class="note" x="430" y="1106">runFrom(cur, step) carries on from the same</text>
+  <text class="note" x="430" y="1124">sentence. No new model call: that paragraph's</text>
+  <text class="note" x="430" y="1142">steps and audio are already cached.</text>
+
+  <!-- legend -->
+  <rect x="20" y="1186" width="14" height="14" rx="3" fill="#1C2541"/>
+  <text class="d" x="42" y="1198" fill="#1C2541">runs in your browser</text>
+  <rect x="190" y="1186" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#1C2541" stroke-width="1.5"/>
+  <text class="d" x="212" y="1198" fill="#1C2541">Guru's server</text>
+  <rect x="320" y="1186" width="14" height="14" rx="3" fill="#FBEBCD" stroke="#B7873C"/>
+  <text class="d" x="342" y="1198" fill="#1C2541">Sarvam AI model</text>
+  <path class="ln" d="M480 1193 H520" marker-end="url(#a)"/>
+  <text class="d" x="528" y="1198" fill="#1C2541">request</text>
+  <path class="rp" d="M600 1193 H640" marker-end="url(#a)"/>
+  <text class="d" x="648" y="1198" fill="#1C2541">reply</text>
+</svg>
