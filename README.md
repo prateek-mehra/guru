@@ -23,8 +23,6 @@ While you listen to one paragraph, the next one is already being prepared, so th
 | Voice | `bulbul:v4-flash` text-to-speech, `hi-IN`, speaker `shubh_enhi_banking` (a Hindi–English code-mixed voice; set `TTS_SPEAKER` to change it, plain v3 names like `varun` also work) |
 | Listening to your questions | `saaras:v4` speech-to-text, `codemix` mode (handles Hindi and English mixed together) |
 
-The PDF is parsed in the browser with pdf.js, which handles one- and two-column layouts, headings and hyphenation, and stops at References. The model writes a small script of `SAY:` and `DRAW:` lines. It never gives coordinates: [`layout.py`](guru/whiteboard/layout.py) decides where everything goes and turns it into SVG.
-
 ## Model issues and fixes
 
 Problems hit with each Sarvam model while building Guru, and how they were worked around.
@@ -42,7 +40,6 @@ Problems hit with each Sarvam model while building Guru, and how they were worke
 
 | Issue | Fix |
 |---|---|
-| v4 Flash speakers (`shubh_enhi_banking`) and v3 speakers (`varun`, `shubh`) only work with their own model. | The model is picked from the speaker name: names in the form `name_lang_style` use `bulbul:v4-flash`, and plain names use `bulbul:v3`. |
 | Changing speed through Bulbul's `pace` meant generating the audio again. | The speed buttons (1x to 2x) change the browser's playback rate instead, with pitch preserved, so a change applies at once, even mid-sentence. |
 
 **`saaras:v4`**
