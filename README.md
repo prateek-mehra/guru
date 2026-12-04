@@ -7,6 +7,12 @@ Upload a research-paper PDF. A teacher, "Guru", explains it **one paragraph at a
 - **Interrupt any time by pressing `M`**: he stops, you ask your question out loud (like "embedding ka matlab?"), and you press `M` again to send it. He answers on a fresh board, then waits.
 - Say or type **"aage badho"** (or click ▶ Aage badho) and he goes back to the paragraph's board and carries on from the sentence where you stopped him. You can also ask another question first.
 
+## Demo
+
+https://github.com/user-attachments/assets/ddb39ce6-81e0-41a4-805d-e0098b9708a9
+
+📝 **Blog:** [prateekmehra.cv/blog/guru](https://prateekmehra.cv/blog/guru/)
+
 ## How it works
 
 <p align="center">
